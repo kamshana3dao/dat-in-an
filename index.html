@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Đặt Dịch Vụ In Ấn & Vật Tư Tổng Hợp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #8b1e24;
+      --primary-dark: #5c1015;
+      --accent: #b45309;
+      --bg: #f4f3ef;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --soft: #fdf6f6;
+      --ok: #15803d;
+      --warn: #b91c1c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 132px;
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 16px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.14);
+    }
+    header h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+    header p { font-size: 12px; opacity: 0.9; margin-top: 2px; }
+
+    /* 4 TAB CHÍNH */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 10px 14px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 64px;
+      z-index: 25;
+    }
+    .main-tab {
+      border: 1.5px solid var(--border);
+      background: #fafafa;
+      color: var(--text);
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .main-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* 6 SUB-TABS TRONG IN ẤN */
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0 12px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sub-tab {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: #18181b;
+      color: #fff;
+      border-color: #18181b;
+    }
+
+    .container { max-width: 880px; margin: 14px auto; padding: 0 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card h2 { font-size: 16px; font-weight: 800; margin-bottom: 10px; color: var(--primary-dark); }
+    .card h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 8px; color: #18181b; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; color: #27272a; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #d4d4d8;
+      border-radius: 9px;
+      font-size: 13.5px;
+      background: #fff;
+      color: var(--text);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      margin-left: 6px;
+    }
+
+    /* LƯỚI MẪU (THIỆP CƯỚI & TEM NHÃN) */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 9px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+    .tpl-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 7px;
+      cursor: pointer;
+      text-align: center;
+      background: #fff;
+      transition: all 0.15s ease;
+    }
+    .tpl-item.selected {
+      border-color: var(--primary);
+      background: var(--soft);
+      box-shadow: 0 2px 8px rgba(139, 30, 36, 0.14);
+    }
+    .tpl-thumb {
+      width: 100%;
+      height: 98px;
+      object-fit: cover;
+      border-radius: 7px;
+      margin-bottom: 5px;
+      background: #e4e4e7;
+      display: block;
+    }
+    .tpl-thumb.round-thumb {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: contain;
+      margin: 0 auto 6px;
+      background: #fff;
+      border: 1px solid #e4e4e7;
+    }
+    .tpl-code { font-size: 12px; font-weight: 700; }
+    .tpl-price { font-size: 11px; color: var(--muted); }
+
+    .showcase-box {
+      margin-top: 12px;
+      border: 1px solid #ead4d6;
+      background: #fffdfd;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .showcase-hero {
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      background: #18181b;
+      border-radius: 9px;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .showcase-hero.round-hero {
+      width: 310px;
+      height: 310px;
+      max-width: 100%;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      background: #fff;
+      padding: 6px;
+      border: 2px solid #e4e4e7;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    .price-pill {
+      background: var(--soft);
+      color: var(--primary);
+      border: 1px solid #f0c9cd;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+
+    /* GIỎ HÀNG IN HÌNH + KHUNG */
+    .frame-viewer {
+      background: #18181b;
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      text-align: center;
+      position: relative;
+    }
+    .frame-mockup {
+      display: inline-block;
+      border: 14px solid #09090b;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.15);
+      background: #27272a;
+      max-width: 100%;
+    }
+    .frame-mockup img {
+      display: block;
+      max-height: 290px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .nav-arrows {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .arrow-btn {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .photo-item-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 10px;
+      background: #fafafa;
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    .photo-item-card img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #000;
+    }
+
+    /* GIẢ LẬP HÓA ĐƠN TRỰC TUYẾN */
+    .invoice-preview {
+      border: 1.5px solid #27272a;
+      background: #fff;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 12.5px;
+    }
+    .inv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1.5px solid #e4e4e7;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+    .inv-logo {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      background: #f8fafc;
+    }
+    .inv-qr {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      border: 1px solid #e4e4e7;
+      border-radius: 6px;
+      background: #f8fafc;
+    }
+    .inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+    .inv-table th, .inv-table td {
+      border: 1px solid #d4d4d8;
+      padding: 6px 8px;
+      text-align: left;
+      font-size: 12px;
+    }
+
+    /* DANH SÁCH HÀNG HÓA (3D, VPP, ĐIỀU, HOA) */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .prod-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .prod-img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f4f4f5;
+    }
+    .prod-name { font-size: 13px; font-weight: 700; color: #18181b; }
+    .prod-sub { font-size: 11.5px; color: var(--muted); }
+    .prod-price { font-size: 13px; font-weight: 800; color: var(--primary); }
+
+    .summary-box {
+      background: var(--soft);
+      border: 1px solid #f3d5d7;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    /* NÚT FLOAT CHUẨN FONT INTER */
+    .float-fill-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 86px;
+      z-index: 35;
+      background: #b45309;
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      z-index: 30;
+      box-shadow: 0 -4px 14px rgba(0,0,0,0.08);
+    }
+    .total-label { font-size: 12px; color: var(--muted); }
+    .total-val { font-size: 18px; font-weight: 800; color: var(--primary); }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.small { padding: 7px 11px; font-size: 12px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ĐẶT DỊCH VỤ & VẬT TƯ TỔNG HỢP</h1>
+    <p>Zalo hỗ trợ & chốt đơn: 0364 020 184</p>
+  </header>
+
+  <!-- 4 TAB CHÍNH -->
+  <nav class="main-tabs" id="mainTabBar">
+    <button class="main-tab active" onclick="switchMainTab('print', this)">1. In Ấn (6 mục)</button>
+    <button class="main-tab" onclick="switchMainTab('vpp', this)">2. Văn Phòng Phẩm</button>
+    <button class="main-tab" onclick="switchMainTab('cashew', this)">3. Vật Tư Điều</button>
+    <button class="main-tab" onclick="switchMainTab('flower', this)">4. Hoa & Quà Tặng</button>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== TAB 1: IN ẤN (6 PHẦN ĐẦU) ==================== -->
+    <div id="main-print">
+      <div class="sub-tabs" id="printSubTabs">
+        <button class="sub-tab active" onclick="switchSubTab('wedding', this)">Thiệp cưới</button>
+        <button class="sub-tab" onclick="switchSubTab('label', this)">In tem nhãn</button>
+        <button class="sub-tab" onclick="switchSubTab('frame', this)">In hình + khung</button>
+        <button class="sub-tab" onclick="switchSubTab('doc', this)">In tài liệu</button>
+        <button class="sub-tab" onclick="switchSubTab('3d', this)">In 3D</button>
+        <button class="sub-tab" onclick="switchSubTab('inv', this)">In hóa đơn</button>
+      </div>
+
+      <!-- 1.1 THIỆP CƯỚI -->
+      <section id="sub-wedding" class="card">
+        <h2>Thiệp Cưới (34 Mẫu) <span class="badge">Bộ 25–34: Thiệp thơm 5K</span></h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:12px;">
+          <input type="file" id="wedFolder" webkitdirectory directory multiple accept="image/*" style="width:auto;padding:5px;font-size:12px;" onchange="loadWedFolder(event)" />
+          <span id="wedFolderStatus" style="color:var(--muted);">Khớp ảnh IN2514.jpg ... IN2553.jpg</span>
+        </div>
+
+        <div class="template-grid" id="wedTemplates"></div>
+
+        <div class="showcase-box">
+          <img id="wedHeroImg" class="showcase-hero" src="" alt="Toàn cảnh mẫu thiệp" />
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div style="font-size:15px;font-weight:800;color:var(--primary-dark);" id="wedHeroTitle"></div>
+              <div style="font-size:12px;color:var(--muted);" id="wedHeroSub"></div>
+            </div>
+            <div class="price-pill" id="wedHeroPrice"></div>
+          </div>
+        </div>
+
+        <div id="form-wedding" style="margin-top:16px;padding-top:14px;border-top:2px solid var(--border);">
+          <h3>Điền Thông Tin Thiệp Cưới</h3>
+          <div class="grid-2">
+            <div>
+              <label>Loại lễ</label>
+              <select id="wedType" onchange="calcAll()">
+                <option value="Tân Hôn">Lễ Tân Hôn (Nhà Trai trước)</option>
+                <option value="Vu Quy">Lễ Vu Quy (Nhà Gái trước)</option>
+              </select>
+            </div>
+            <div>
+              <label>Số lượng thiệp chính (Tối thiểu 200 bộ)</label>
+              <input type="number" id="wedQty" min="200" step="50" value="200" oninput="calcAll()" />
+            </div>
+            <div>
+              <label>Thêm thiệp nhóm họ (800đ / thiệp)</label>
+              <input type="number" id="wedGroupQty" min="0" step="10" value="0" oninput="calcAll()" />
+            </div>
+            <div>
+              <label>Tên Cô Dâu & Chú Rể</label>
+              <input type="text" id="wedCouple" placeholder="VD: Minh Tuấn & Bích Vân" />
+            </div>
+            <div>
+              <label>Gia đình Nhà Trai</label>
+              <input type="text" id="wedGroomFam" placeholder="Ông/Bà + Địa chỉ" />
+            </div>
+            <div>
+              <label>Gia đình Nhà Gái</label>
+              <input type="text" id="wedBrideFam" placeholder="Ông/Bà + Địa chỉ" />
+            </div>
+            <div>
+              <label>Ngày Dương lịch làm lễ (Tự chuyển Âm lịch)</label>
+              <input type="date" id="wedSolarDate" onchange="updateLunarFromSolar()" />
+            </div>
+            <div>
+              <label>Ngày Âm lịch tương ứng & Giờ lễ</label>
+              <input type="text" id="wedLunarDisplay" placeholder="Tự động tính ngày Âm..." />
+            </div>
+            <div>
+              <label>Nhà hàng / Địa điểm đãi tiệc</label>
+              <input type="text" id="wedVenue" placeholder="Tên sảnh, địa chỉ, giờ tiệc" />
+            </div>
+            <div>
+              <label>Ghi chú thêm</label>
+              <input type="text" id="wedExtraNote" placeholder="Yêu cầu bổ sung về giờ đón khách, sơ đồ..." />
+            </div>
+          </div>
+          <div class="summary-box" id="wedSummary"></div>
+        </div>
+      </section>
+
+      <!-- 1.2 IN TEM NHÃN (THEO TỜ 320x430 = 9K + CÁN MÀNG +1K/TỜ KHI >= 100 TỜ) -->
+      <section id="sub-label" class="card hidden">
+        <h2>In Tem Nhãn Theo Tờ (320×430mm) <span class="badge">9K/tờ • Cán màng +1K/tờ (≥100 tờ)</span></h2>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div>
+            <label>Nguồn mẫu thiết kế</label>
+            <select id="lblSourceMode" onchange="toggleLabelMode()">
+              <option value="gallery">Chọn từ 10 mẫu tem tròn đề xuất của tiệm</option>
+              <option value="custom">Gửi mẫu có sẵn của khách</option>
+            </select>
+          </div>
+          <div id="lblCustomActionBox" class="hidden">
+            <label>Tùy chọn xử lý file mẫu của khách</label>
+            <select id="lblCustomAction">
+              <option value="Giữ nguyên file mẫu khách gửi">Giữ nguyên mẫu có sẵn</option>
+              <option value="Thay đổi nội dung/chi tiết trên chính mẫu đó">Thay đổi trên chính mẫu đó</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Khối chọn mẫu tem tròn đề xuất của tiệm -->
+        <div id="lblGalleryWrap">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:12px;">
+            <input type="file" id="lblFolder" webkitdirectory directory multiple accept="image/*" style="width:auto;padding:5px;font-size:12px;" onchange="loadLabelFolder(event)" />
+            <span id="lblFolderStatus" style="color:var(--muted);">Khớp ảnh: Mau 003 tron chuan_3.png ... Mau 012 tron chuan.png</span>
+          </div>
+
+          <label>Bộ 10 mẫu tem tròn đề xuất sẵn (Bấm chọn để xem lớn & điền thông tin)</label>
+          <div class="template-grid" id="lblTemplates"></div>
+          <div class="showcase-box">
+            <img id="lblHeroImg" class="showcase-hero round-hero" src="" alt="Mẫu tem tròn đề xuất" />
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>
+                <div style="font-size:15px;font-weight:800;color:var(--primary-dark);" id="lblHeroTitle"></div>
+                <div style="font-size:12px;color:var(--muted);" id="lblHeroSub"></div>
+              </div>
+              <div class="price-pill" id="lblHeroPrice">9.000đ / tờ (320×430)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khối tải file mẫu của khách -->
+        <div id="lblUploadWrap" class="hidden" style="margin-bottom:12px;">
+          <label>Tải lên file mẫu tem của bạn (Ảnh / PDF / CDR / AI)</label>
+          <input type="file" id="lblCustomFile" accept="image/*,.pdf,.cdr,.ai" onchange="previewCustomLabel(event)" />
+          <img id="lblCustomPreview" class="showcase-hero hidden" style="margin-top:10px;" alt="Mẫu tem khách gửi" />
+        </div>
+
+        <div id="form-label" style="margin-top:16px;padding-top:14px;border-top:2px solid var(--border);">
+          <h3>Điền Thông Tin In Tem Nhãn (Khổ Tờ 320×430mm)</h3>
+          <div class="grid-3">
+            <div>
+              <label>Số lượng tờ (Khổ 320×430 — 9.000đ/tờ)</label>
+              <input type="number" id="lblQty" min="0" value="0" oninput="calcAll()" />
+            </div>
+            <div>
+              <label>Tùy chọn cán màng (+1.000đ/tờ từ 100 tờ)</label>
+              <select id="lblLam" onchange="calcAll()">
+                <option value="no">Không cán màng (9.000đ/tờ)</option>
+                <option value="yes">Có cán màng (+1.000đ/tờ khi ≥ 100 tờ)</option>
+              </select>
+            </div>
+            <div>
+              <label>Chất liệu / Kích thước tem bế</label>
+              <input type="text" id="lblSpec" value="Tờ 320×430mm • Tem tròn bế sẵn" placeholder="VD: Tờ 320×430, tem tròn 8cm..." />
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label>Nội dung in / thay đổi thương hiệu trên tem</label>
+            <textarea id="lblText" rows="2" placeholder="VD: Đổi tên thương hiệu, SĐT, địa chỉ, trọng lượng, NSX/HSD..."></textarea>
+          </div>
+          <div class="summary-box" id="lblSummary"></div>
+        </div>
+      </section>
+
+      <!-- 1.3 IN HÌNH + KHUNG -->
+      <section id="sub-frame" class="card hidden">
+        <h2>In Hình + Khung (Giỏ Hàng Nhiều Ảnh)</h2>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+          In hình riêng: <strong>A3 (35K) • A4 (25K) • A5 (15K) • A6 (10K)</strong> | Khung vuông đen tràn viền riêng: <strong>A3 (45K) • A4 (35K) • A5 (25K) • A6 (15K)</strong>.
+        </p>
+
+        <label>Tải lên 1 hoặc nhiều hình ảnh để kiểm tra độ nét & ghép khung</label>
+        <input type="file" id="photoFiles" multiple accept="image/*" onchange="handlePhotoUpload(event)" />
+
+        <div id="frameViewerWrap" class="frame-viewer hidden">
+          <div class="frame-mockup">
+            <img id="activePhotoImg" src="" alt="Ảnh ghép khung" />
+          </div>
+          <div style="margin-top:8px;font-size:13px;font-weight:700;" id="activePhotoMeta"></div>
+          <div style="margin-top:4px;font-size:12.5px;" id="activePhotoQuality"></div>
+          <div id="photoArrows" class="nav-arrows hidden">
+            <button type="button" class="arrow-btn" onclick="stepPhoto(-1)">← Ảnh trước</button>
+            <span id="photoCounter" style="font-size:12.5px;font-weight:700;">1 / 1</span>
+            <button type="button" class="arrow-btn" onclick="stepPhoto(1)">Ảnh sau →</button>
+          </div>
+        </div>
+
+        <div id="form-frame" style="margin-top:12px;">
+          <div id="photoCartList"></div>
+        </div>
+        <div class="summary-box" id="frameSummary">Chưa tải ảnh nào lên.</div>
+      </section>
+
+      <!-- 1.4 IN TÀI LIỆU -->
+      <section id="sub-doc" class="card hidden">
+        <h2>In Tài Liệu (Tự Đếm Trang & Tùy Chọn Đóng Cuốn)</h2>
+        <div style="margin-bottom:12px;">
+          <label>Tải lên file tài liệu (PDF / TXT / Ảnh) để tạm tính số trang</label>
+          <input type="file" id="docFile" accept=".pdf,.txt,image/*" onchange="estimateDocPages(event)" />
+          <div id="docFileStatus" style="font-size:12px;color:var(--muted);margin-top:4px;">Có thể tự nhập số trang trực tiếp bên dưới.</div>
+        </div>
+
+        <div id="form-doc" class="grid-2">
+          <div>
+            <label>Loại in nội dung</label>
+            <select id="docColorMode" onchange="calcAll()">
+              <option value="bw">In trắng đen (600đ / trang — 1 mặt & 2 mặt như nhau)</option>
+              <option value="color">In màu (1.200đ / trang — chỉ in 1 mặt giấy thường)</option>
+            </select>
+          </div>
+          <div>
+            <label>Tổng số trang của 1 cuốn</label>
+            <input type="number" id="docPages" min="0" value="0" oninput="calcAll()" />
+          </div>
+          <div>
+            <label>Số lượng cuốn / bộ</label>
+            <input type="number" id="docCopies" min="1" value="1" oninput="calcAll()" />
+          </div>
+          <div>
+            <label>Tùy chọn bìa màu giấy cứng (5.000đ/bìa — tính số trang - 1)</label>
+            <select id="docHardCover" onchange="calcAll()">
+              <option value="no">Không in bìa màu giấy cứng</option>
+              <option value="yes">Có in bìa màu giấy cứng (+5.000đ/cuốn, trừ 1 trang ruột)</option>
+            </select>
+          </div>
+          <div>
+            <label>Tùy chọn bìa kiếng (10.000đ / cuốn)</label>
+            <select id="docClearCover" onchange="calcAll()">
+              <option value="no">Không dùng bìa kiếng</option>
+              <option value="yes">Có bìa kiếng (+10.000đ / cuốn)</option>
+            </select>
+          </div>
+          <div>
+            <label>Quy cách đóng cuốn</label>
+            <select id="docBindType" onchange="calcAll()">
+              <option value="none">Không đóng cuốn</option>
+              <option value="standard">Đóng cuốn thường có lót sau (+10.000đ / cuốn)</option>
+              <option value="spiral">Đóng lò xo (+80.000đ / cuốn)</option>
+              <option value="thermal">Đóng gáy nhiệt (Chỉ áp dụng trên 100 quyển — 12.000đ/cuốn)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;display:flex;align-items:center;gap:8px;background:#f0fdf4;border:1px solid #bbf7d0;padding:10px 12px;border-radius:10px;">
+          <input type="checkbox" id="docStudentCard" style="width:18px;height:18px;" onchange="calcAll()" />
+          <label for="docStudentCard" style="margin:0;cursor:pointer;color:#166534;">Có thẻ học sinh / sinh viên (Giảm 20% tổng giá trị mục in tài liệu)</label>
+        </div>
+
+        <div class="summary-box" id="docSummary"></div>
+      </section>
+
+      <!-- 1.5 IN 3D -->
+      <section id="sub-3d" class="card hidden">
+        <h2>In 3D (Hàng Sẵn Theo Loại & Đặt Cá Nhân Hóa)</h2>
+        <h3>1. Sản phẩm in 3D có sẵn (Mua nguyên mẫu, chọn số lượng từng món)</h3>
+        <div class="prod-grid" id="p3dCatalog"></div>
+
+        <div id="form-3d" style="margin-top:16px;padding-top:14px;border-top:2px solid var(--border);">
+          <h3>2. Đặt làm 3D Cá Nhân Hóa (Thêm nội dung theo yêu cầu)</h3>
+          <div class="grid-2">
+            <div>
+              <label>Số lượng món cá nhân hóa (45.000đ / món)</label>
+              <input type="number" id="p3dCustomQty" min="0" value="0" oninput="calcAll()" />
+            </div>
+            <div>
+              <label>Nội dung chữ / ký hiệu cần thêm vào</label>
+              <input type="text" id="p3dCustomText" placeholder="VD: Khắc tên Minh Anh, số điện thoại, ký hiệu riêng..." />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1.6 IN HÓA ĐƠN -->
+      <section id="sub-inv" class="card hidden">
+        <h2>In Hóa Đơn (Giả Lập Trực Tuyến)</h2>
+        <div class="grid-2">
+          <div>
+            <label>Khổ giấy (A4 giá gấp đôi A5)</label>
+            <select id="invSize" onchange="renderInvoicePreview()">
+              <option value="A5">Khổ A5 (1 liên: 50K • 2 liên: 60K)</option>
+              <option value="A4">Khổ A4 (1 liên: 100K • 2 liên: 120K)</option>
+            </select>
+          </div>
+          <div>
+            <label>Số liên</label>
+            <select id="invPly" onchange="renderInvoicePreview()">
+              <option value="1">1 liên (Giấy thường)</option>
+              <option value="2">2 liên (Giấy carbonless)</option>
+            </select>
+          </div>
+          <div>
+            <label>Số lượng quyển (Trên 10 quyển giảm 10K / quyển)</label>
+            <input type="number" id="invQty" min="0" value="0" oninput="renderInvoicePreview()" />
+          </div>
+          <div>
+            <label>Màu sắc tên tiệm / cửa hàng</label>
+            <input type="color" id="invColor" value="#8b1e24" style="height:40px;padding:3px;" oninput="renderInvoicePreview()" />
+          </div>
+          <div>
+            <label>Tên tiệm / doanh nghiệp trên hóa đơn</label>
+            <input type="text" id="invShopName" value="CỬA HÀNG / DOANH NGHIỆP CỦA BẠN" oninput="renderInvoicePreview()" />
+          </div>
+          <div>
+            <label>Địa chỉ & SĐT trên hóa đơn</label>
+            <input type="text" id="invShopSub" value="ĐC: Phước Bình, Phước Long • ĐT: 0364 020 184" oninput="renderInvoicePreview()" />
+          </div>
+          <div>
+            <label>Thay đổi Logo tiệm</label>
+            <input type="file" id="invLogoFile" accept="image/*" onchange="uploadInvImg(event, 'invLogoPreview')" />
+          </div>
+          <div>
+            <label>Thêm mã QR (Ngân hàng / Zalo / Bản đồ)</label>
+            <input type="file" id="invQrFile" accept="image/*" onchange="uploadInvImg(event, 'invQrPreview')" />
+          </div>
+        </div>
+
+        <div class="invoice-preview" id="form-inv">
+          <div class="inv-header">
+            <img id="invLogoPreview" class="inv-logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><text x='50%' y='54%' font-size='10' text-anchor='middle' fill='%23666'>LOGO</text></svg>" alt="Logo" />
+            <div style="flex:1;">
+              <div id="prevInvShopName" style="font-size:16px;font-weight:800;color:#8b1e24;">CỬA HÀNG / DOANH NGHIỆP CỦA BẠN</div>
+              <div id="prevInvShopSub" style="font-size:11.5px;color:#52525b;">ĐC: Phước Bình, Phước Long • ĐT: 0364 020 184</div>
+              <div style="font-size:14px;font-weight:800;margin-top:6px;text-align:center;">HÓA ĐƠN BÁN LẺ (<span id="prevInvSizeBadge">A5 - 1 LIÊN</span>)</div>
+            </div>
+            <img id="invQrPreview" class="inv-qr" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><text x='50%' y='54%' font-size='10' text-anchor='middle' fill='%23666'>MÃ QR</text></svg>" alt="QR" />
+          </div>
+          <div style="font-size:12px;margin-bottom:6px;">Khách hàng: ................................................ SĐT: ..........................</div>
+          <table class="inv-table">
+            <thead>
+              <tr><th>STT</th><th>Tên hàng hóa / Quy cách</th><th>SL</th><th>Đơn giá</th><th>Thành tiền</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Mẫu hàng hóa minh họa 01</td><td>2</td><td>50.000</td><td>100.000</td></tr>
+              <tr><td>2</td><td>Mẫu hàng hóa minh họa 02</td><td>1</td><td>120.000</td><td>120.000</td></tr>
+            </tbody>
+          </table>
+          <div style="text-align:right;font-weight:700;margin-top:8px;">Tổng cộng: ........................................ đ</div>
+        </div>
+        <div class="summary-box" id="invSummary"></div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: VĂN PHÒNG PHẨM ==================== -->
+    <section id="main-vpp" class="card hidden">
+      <h2>Văn Phòng Phẩm Phổ Biến (Chuẩn Danh Mục Nhà Sách)</h2>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Các mặt hàng văn phòng thông dụng cho công ty, trường học và cơ sở sản xuất.</p>
+      <div class="prod-grid" id="vppGrid"></div>
+    </section>
+
+    <!-- ==================== TAB 3: VẬT TƯ NGÀNH ĐIỀU ==================== -->
+    <section id="main-cashew" class="card hidden">
+      <h2>Nguyên Phụ Liệu & Bao Bì Ngành Điều</h2>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Danh mục đóng gói hạt điều thành phẩm, xuất xưởng và bảo quản kho.</p>
+      <div class="prod-grid" id="cashewGrid"></div>
+    </section>
+
+    <!-- ==================== TAB 4: HOA TƯƠI & GIỎ QUÀ TRÁI CÂY ==================== -->
+    <section id="main-flower" class="card hidden">
+      <h2>Hoa Tươi & Giỏ Quà Trái Cây</h2>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div>
+          <label>Lọc nhanh theo mục đích tặng</label>
+          <select id="giftPurpose" onchange="renderFlowerCatalog()">
+            <option value="all">Tất cả mục đích (Lưu niệm, Sinh nhật, Thôi nôi, Tân gia, Tết...)</option>
+            <option value="Sinh nhật / Lưu niệm">Sinh nhật / Lưu niệm</option>
+            <option value="Thôi nôi / Đầy tháng">Thôi nôi / Đầy tháng</option>
+            <option value="Tân gia / Khai trương">Tân gia / Khai trương</option>
+            <option value="Quà Tết / Biếu tặng">Quà Tết / Biếu tặng</option>
+          </select>
+        </div>
+        <div>
+          <label>Nội dung băng rôn / thiệp chúc mừng kèm theo</label>
+          <input type="text" id="giftBannerText" placeholder="VD: Chúc Mừng Tân Gia / Chúc Mừng Sinh Nhật..." />
+        </div>
+      </div>
+
+      <h3>A. Hoa Tươi (Chọn hoa, giấy gói, giỏ hoa, combo & phụ kiện)</h3>
+      <div class="prod-grid" id="flowerGrid"></div>
+
+      <h3 style="margin-top:16px;">B. Trái Cây & Đóng Gói Giỏ Quà (Giỏ, hộp, trái cây & combo hoàn chỉnh)</h3>
+      <div class="prod-grid" id="fruitGrid"></div>
+    </section>
+
+    <!-- THÔNG TIN LIÊN HỆ ĐẶT ĐƠN -->
+    <section class="card" id="customer-info">
+      <h2>Thông Tin Liên Hệ Đặt Đơn</h2>
+      <div class="grid-2">
+        <div>
+          <label>Tên khách hàng / Cơ sở / Công ty</label>
+          <input type="text" id="cusName" placeholder="Nhập tên hoặc tên công ty" />
+        </div>
+        <div>
+          <label>Số điện thoại / Zalo</label>
+          <input type="text" id="cusPhone" placeholder="Nhập SĐT liên hệ" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="float-fill-btn" onclick="scrollToForm()">↓ Bắt đầu điền thông tin</button>
+
+  <div class="bottom-bar">
+    <div>
+      <div class="total-label" id="orderCode">Mã đơn: #ORD-001</div>
+      <div class="total-val" id="grandTotal">0đ</div>
+    </div>
+    <button class="btn" onclick="sendZalo()">Gửi đơn qua Zalo</button>
+  </div>
+
+  <script>
+    let currentMainTab = "print";
+    let currentSubTab = "wedding";
+
+    function switchMainTab(id, el) {
+      currentMainTab = id;
+      document.querySelectorAll(".main-tab").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      ["print", "vpp", "cashew", "flower"].forEach(k => {
+        document.getElementById("main-" + k).classList.toggle("hidden", k !== id);
+      });
+    }
+
+    function switchSubTab(id, el) {
+      currentSubTab = id;
+      document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      ["wedding", "label", "frame", "doc", "3d", "inv"].forEach(k => {
+        document.getElementById("sub-" + k).classList.toggle("hidden", k !== id);
+      });
+    }
+
+    function scrollToForm() {
+      const targetId = currentMainTab === "print" ? ("form-" + currentSubTab) : ("main-" + currentMainTab);
+      const el = document.getElementById(targetId) || document.getElementById("customer-info");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    /* ==================== 1.1 THIỆP CƯỚI + CHUYỂN ĐỔI ÂM LỊCH ==================== */
+    const RAW_CODES = [
+      "IN2514","IN2515","IN2516","IN2517","IN2518","IN2519","IN2520","IN2521","IN2522","IN2524",
+      "IN2525","IN2526","IN2527","IN2528","IN2529","IN2530","IN2531","IN2532","IN2534","IN2535",
+      "IN2538","IN2539","IN2542","IN2543","IN2544","IN2545","IN2546","IN2547","IN2548","IN2549",
+      "IN2550","IN2551","IN2552","IN2553"
+    ];
+    let wedLocalMap = {};
+    let wedTemplates = RAW_CODES.map((code, i) => ({
+      no: i + 1,
+      code,
+      price: (i + 1) >= 25 ? 5000 : 4000,
+      isScented: (i + 1) >= 25,
+      imgSrc: `./${code}.jpg`
+    }));
+    let selectedWed = wedTemplates[0];
+
+    function loadWedFolder(e) {
+      const files = Array.from(e.target.files || []);
+      wedLocalMap = {};
+      files.forEach(f => wedLocalMap[f.name.toLowerCase()] = URL.createObjectURL(f));
+      wedTemplates = wedTemplates.map(t => ({
+        ...t,
+        imgSrc: wedLocalMap[t.code.toLowerCase() + ".jpg"] || `./${t.code}.jpg`
+      }));
+      selectedWed = wedTemplates.find(x => x.no === selectedWed.no) || wedTemplates[0];
+      document.getElementById("wedFolderStatus").textContent = `Đã nạp ${files.length} ảnh mẫu`;
+      renderWedTemplates();
+    }
+
+    function renderWedTemplates() {
+      const box = document.getElementById("wedTemplates");
+      box.innerHTML = wedTemplates.map(t => `
+        <div class="tpl-item ${t.no === selectedWed.no ? "selected" : ""}" onclick="pickWed(${t.no})">
+          <img class="tpl-thumb" src="${t.imgSrc}" alt="${t.code}" onerror="this.style.background='#d4d4d8'" />
+          <div class="tpl-code">Bộ ${String(t.no).padStart(2, "0")} • ${t.code}</div>
+          <div class="tpl-price">${t.price.toLocaleString("vi-VN")}đ${t.isScented ? " • Thơm" : ""}</div>
+        </div>
+      `).join("");
+      document.getElementById("wedHeroImg").src = selectedWed.imgSrc;
+      document.getElementById("wedHeroTitle").textContent = `Bộ ${String(selectedWed.no).padStart(2, "0")} (${selectedWed.code})`;
+      document.getElementById("wedHeroSub").textContent = selectedWed.isScented ? "Thiệp thơm cao cấp" : "Phôi tiêu chuẩn";
+      document.getElementById("wedHeroPrice").textContent = `${selectedWed.price.toLocaleString("vi-VN")}đ / bộ`;
+      calcAll();
+    }
+
+    function pickWed(no) {
+      selectedWed = wedTemplates.find(x => x.no === no);
+      renderWedTemplates();
+    }
+
+    function updateLunarFromSolar() {
+      const val = document.getElementById("wedSolarDate").value;
+      if (!val) return;
+      const [y, m, d] = val.split("-").map(Number);
+      const dt = new Date(y, m - 1, d, 12, 0, 0);
+      try {
+        const parts = new Intl.DateTimeFormat("vi-VN-u-ca-chinese", {
+          day: "numeric", month: "numeric", year: "numeric"
+        }).formatToParts(dt);
+        const lDay = parts.find(p => p.type === "day")?.value || "";
+        const lMonth = parts.find(p => p.type === "month")?.value || "";
+        const can = ["Canh","Tân","Nhâm","Quý","Giáp","Ất","Bính","Đinh","Mậu","Kỷ"][y % 10];
+        const chi = ["Thân","Dậu","Tuất","Hợi","Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi"][y % 12];
+        document.getElementById("wedLunarDisplay").value = `Nhằm ngày ${lDay} tháng ${lMonth} năm ${can} ${chi} (Âm lịch)`;
+      } catch (err) {
+        document.getElementById("wedLunarDisplay").value = `Ngày ${d}/${m}/${y} (Nhập thêm ngày Âm lịch)`;
+      }
+    }
+
+    /* ==================== 1.2 IN TEM NHÃN (THEO FILE ĐÍNH KÈM MỚI) ==================== */
+    const ROUND_LABEL_DATA = [
+      { id: "TM-TRON-03", codeNum: "003", file: "Mau 003 tron chuan_3.png", name: "Mẫu Tròn 03 — Đồng Quê Thanh Bình", sub: "Phong cảnh đồi điều xanh mát • Viền xanh lá đậm" },
+      { id: "TM-TRON-04", codeNum: "004", file: "Mau 004 tron chuan_3.png", name: "Mẫu Tròn 04 — Hoa Mai Đèn Lồng Tết", sub: "Tông đỏ vàng truyền thống • Điểm nhấn đèn lồng đỏ" },
+      { id: "TM-TRON-05", codeNum: "005", file: "Mau 005 tron chuan_3.png", name: "Mẫu Tròn 05 — Sóng Nước Xanh Navy", sub: "Nền xanh dương hoàng gia • Hoa mai vàng sang trọng" },
+      { id: "TM-TRON-06", codeNum: "006", file: "Mau 006 tron chuan_3.png", name: "Mẫu Tròn 06 — Hoa Đào Mùa Xuân", sub: "Sắc hồng hoa đào dịu mắt • Khung viền đỏ vàng" },
+      { id: "TM-TRON-07", codeNum: "007", file: "Mau 007 tron chuan_3.png", name: "Mẫu Tròn 07 — Tranh Khắc Làng Quê", sub: "Phong cách cổ điển mộc mạc • Tông nâu kem ấm áp" },
+      { id: "TM-TRON-08", codeNum: "008", file: "Mau 008 tron chuan_3.png", name: "Mẫu Tròn 08 — Cánh Đồng Oải Hương", sub: "Tông tím hoàng hôn độc đáo • Nổi bật trên kệ hàng" },
+      { id: "TM-TRON-09", codeNum: "009", file: "Mau 009 tron chuan_3.png", name: "Mẫu Tròn 09 — Nâu Gỗ Hoàng Kim", sub: "Nền nâu trầm sang trọng • Chữ vàng ánh kim nổi khối" },
+      { id: "TM-TRON-10", codeNum: "010", file: "Mau 010 tron chuan_3.png", name: "Mẫu Tròn 10 — Lá Xanh Tươi Mát", sub: "Nền trắng sáng sạch sẽ • Viền xanh lá thực phẩm sạch" },
+      { id: "TM-TRON-11", codeNum: "011", file: "Mau 011 tron chuan_3.png", name: "Mẫu Tròn 11 — Nơ Đỏ Quà Biếu Tết", sub: "Trang trí nơ lụa đỏ góc trái • Sang trọng làm quà biếu" },
+      { id: "TM-TRON-12", codeNum: "012", file: "Mau 012 tron chuan.png", name: "Mẫu Tròn 12 — Lá Nhiệt Đới & Hoa Sứ", sub: "Họa tiết lá nhiệt đới xanh tươi • Khung viền xanh vàng" }
+    ];
+
+    let lblLocalMap = {};
+    let labelTemplates = ROUND_LABEL_DATA.map(item => ({
+      ...item,
+      imgSrc: `./${encodeURI(item.file)}`
+    }));
+    let selectedLabel = labelTemplates[0];
+
+    function normalizeKey(name) {
+      return name
+        .toLowerCase()
+        .replace(/\s*\(\d+\)(?=\.[^.]+$)/, "")
+        .replace(/\.[^.]+$/, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function loadLabelFolder(e) {
+      const files = Array.from(e.target.files || []);
+      lblLocalMap = {};
+      const byCode = {};
+
+      files.forEach(f => {
+        const key = normalizeKey(f.name);
+        const url = URL.createObjectURL(f);
+        lblLocalMap[key] = url;
+        const m = key.match(/0(0[3-9]|1[0-2])/);
+        if (m) byCode[m[0]] = url;
+      });
+
+      labelTemplates = labelTemplates.map(t => {
+        const targetKey = normalizeKey(t.file);
+        return {
+          ...t,
+          imgSrc: lblLocalMap[targetKey] || byCode[t.codeNum] || `./${encodeURI(t.file)}`
+        };
+      });
+
+      selectedLabel = labelTemplates.find(x => x.id === selectedLabel.id) || labelTemplates[0];
+      document.getElementById("lblFolderStatus").textContent = `Đã nạp ${files.length} ảnh từ thư mục`;
+      renderLabelTemplates();
+    }
+
+    function renderLabelTemplates() {
+      document.getElementById("lblTemplates").innerHTML = labelTemplates.map(s => `
+        <div class="tpl-item ${s.id === selectedLabel.id ? "selected" : ""}" onclick="pickLabel('${s.id}')">
+          <img class="tpl-thumb round-thumb" src="${s.imgSrc}" alt="${s.id}" onerror="this.style.background='#fef3c7'" />
+          <div class="tpl-code">${s.id}</div>
+          <div class="tpl-price">${s.name.replace(/^Mẫu Tròn \d+ — /, "")}</div>
+        </div>
+      `).join("");
+      document.getElementById("lblHeroImg").src = selectedLabel.imgSrc;
+      document.getElementById("lblHeroTitle").textContent = selectedLabel.name;
+      document.getElementById("lblHeroSub").textContent = `${selectedLabel.sub} • File: ${selectedLabel.file}`;
+      calcAll();
+    }
+
+    function pickLabel(id) {
+      selectedLabel = labelTemplates.find(x => x.id === id);
+      renderLabelTemplates();
+    }
+
+    function toggleLabelMode() {
+      const mode = document.getElementById("lblSourceMode").value;
+      document.getElementById("lblGalleryWrap").classList.toggle("hidden", mode !== "gallery");
+      document.getElementById("lblUploadWrap").classList.toggle("hidden", mode === "gallery");
+      document.getElementById("lblCustomActionBox").classList.toggle("hidden", mode === "gallery");
+      calcAll();
+    }
+
+    function previewCustomLabel(e) {
+      const f = e.target.files?.[0];
+      const img = document.getElementById("lblCustomPreview");
+      if (f && f.type.startsWith("image/")) {
+        img.src = URL.createObjectURL(f);
+        img.classList.remove("hidden");
+      } else {
+        img.classList.add("hidden");
+      }
+    }
+
+    /* ==================== 1.3 IN HÌNH + KHUNG ==================== */
+    const PHOTO_PRICES = { A3: 35000, A4: 25000, A5: 15000, A6: 10000 };
+    const FRAME_PRICES = { A3: 45000, A4: 35000, A5: 25000, A6: 15000 };
+    const MIN_PX = { A3: 2400, A4: 1750, A5: 1200, A6: 800 };
+    let photoItems = [];
+    let activePhotoIdx = 0;
+
+    function handlePhotoUpload(e) {
+      const files = Array.from(e.target.files || []);
+      files.forEach(file => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          photoItems.push({
+            id: Date.now() + Math.random(),
+            name: file.name,
+            url,
+            w: img.naturalWidth,
+            h: img.naturalHeight,
+            size: "A4",
+            includeFrame: true,
+            qty: 1
+          });
+          activePhotoIdx = photoItems.length - 1;
+          renderPhotoCart();
+        };
+        img.src = url;
+      });
+    }
+
+    function evalPhotoQuality(item) {
+      const maxDim = Math.max(item.w, item.h);
+      const req = MIN_PX[item.size];
+      if (maxDim < req * 0.7) {
+        return { ok: false, text: `⚠️ CẢNH BÁO ẢNH VỠ (${item.w}×${item.h}px): Độ phân giải thấp so với khổ ${item.size}, nên hạ khổ nhỏ hơn!` };
+      }
+      if (maxDim < req) {
+        return { ok: false, text: `⚠️ LƯU Ý ĐỘ NÉT (${item.w}×${item.h}px): Tạm ổn cho khổ ${item.size}, có thể hơi mờ nhẹ khi nhìn gần.` };
+      }
+      return { ok: true, text: `✅ ĐẠT CHUẨN IN (${item.w}×${item.h}px): Sắc nét cho khổ ${item.size}.` };
+    }
+
+    function renderPhotoCart() {
+      const viewer = document.getElementById("frameViewerWrap");
+      const list = document.getElementById("photoCartList");
+      if (!photoItems.length) {
+        viewer.classList.add("hidden");
+        list.innerHTML = "";
+        calcAll();
+        return;
+      }
+      viewer.classList.remove("hidden");
+      if (activePhotoIdx >= photoItems.length) activePhotoIdx = 0;
+      const cur = photoItems[activePhotoIdx];
+      const q = evalPhotoQuality(cur);
+
+      document.getElementById("activePhotoImg").src = cur.url;
+      document.getElementById("activePhotoMeta").textContent = `${cur.name} • Khổ ${cur.size} • ${cur.includeFrame ? "Hình + Khung vuông đen tràn viền" : "Chỉ in hình"}`;
+      const qEl = document.getElementById("activePhotoQuality");
+      qEl.textContent = q.text;
+      qEl.style.color = q.ok ? "#86efac" : "#fca5a5";
+
+      const arrows = document.getElementById("photoArrows");
+      arrows.classList.toggle("hidden", photoItems.length < 2);
+      document.getElementById("photoCounter").textContent = `${activePhotoIdx + 1} / ${photoItems.length}`;
+
+      list.innerHTML = photoItems.map((it, idx) => {
+        const st = evalPhotoQuality(it);
+        const unit = PHOTO_PRICES[it.size] + (it.includeFrame ? FRAME_PRICES[it.size] : 0);
+        return `
+          <div class="photo-item-card" onclick="selectActivePhoto(${idx})">
+            <img src="${it.url}" alt="${it.name}" />
+            <div>
+              <div style="font-size:13px;font-weight:700;">${idx + 1}. ${it.name} (${it.w}×${it.h}px)</div>
+              <div style="font-size:11.5px;color:${st.ok ? 'var(--ok)' : 'var(--warn)'};margin:2px 0 6px;">${st.text}</div>
+              <div class="grid-3">
+                <div>
+                  <label>Khổ ảnh</label>
+                  <select onchange="updatePhotoItem(${idx}, 'size', this.value)">
+                    <option value="A3" ${it.size==='A3'?'selected':''}>A3 (Hình 35K + Khung 45K)</option>
+                    <option value="A4" ${it.size==='A4'?'selected':''}>A4 (Hình 25K + Khung 35K)</option>
+                    <option value="A5" ${it.size==='A5'?'selected':''}>A5 (Hình 15K + Khung 25K)</option>
+                    <option value="A6" ${it.size==='A6'?'selected':''}>A6 (Hình 10K + Khung 15K)</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Tùy chọn khung</label>
+                  <select onchange="updatePhotoItem(${idx}, 'includeFrame', this.value === 'yes')">
+                    <option value="yes" ${it.includeFrame?'selected':''}>In hình + Khung đen</option>
+                    <option value="no" ${!it.includeFrame?'selected':''}>Chỉ in hình (không khung)</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Số lượng (${unit.toLocaleString("vi-VN")}đ/cái)</label>
+                  <input type="number" min="1" value="${it.qty}" oninput="updatePhotoItem(${idx}, 'qty', Number(this.value || 1))" />
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      calcAll();
+    }
+
+    function selectActivePhoto(idx) {
+      activePhotoIdx = idx;
+      renderPhotoCart();
+    }
+
+    function stepPhoto(delta) {
+      activePhotoIdx = (activePhotoIdx + delta + photoItems.length) % photoItems.length;
+      renderPhotoCart();
+    }
+
+    function updatePhotoItem(idx, field, val) {
+      photoItems[idx][field] = val;
+      renderPhotoCart();
+    }
+
+    /* ==================== 1.4 IN TÀI LIỆU ==================== */
+    async function estimateDocPages(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const status = document.getElementById("docFileStatus");
+      if (f.type === "application/pdf") {
+        const buf = await f.arrayBuffer();
+        const text = new TextDecoder("latin1").decode(buf);
+        const matches = text.match(/\/Type\s*\/Page[^s]/g);
+        const count = matches ? matches.length : 1;
+        document.getElementById("docPages").value = count;
+        status.textContent = `Đã nhận file "${f.name}" — Tạm tính ${count} trang.`;
+      } else {
+        document.getElementById("docPages").value = 1;
+        status.textContent = `Đã nhận file "${f.name}" — Tạm tính 1 trang (có thể sửa số trang).`;
+      }
+      calcAll();
+    }
+
+    /* ==================== 1.5 IN 3D ==================== */
+    const P3D_READY_ITEMS = [
+      { id: "p3d_1", name: "Móc khóa 3D mẫu sẵn", sub: "Nhựa PLA bền đẹp, nhiều mẫu có sẵn", price: 20000, img: "./3D01.jpg" },
+      { id: "p3d_2", name: "Fidget xoay / bấm xả stress", sub: "Cơ khí in liền khối mượt tay", price: 35000, img: "./3D02.jpg" },
+      { id: "p3d_3", name: "Đồ trang trí bàn làm việc", sub: "Tượng mini, giá đỡ điện thoại", price: 55000, img: "./3D03.jpg" },
+      { id: "p3d_4", name: "Phụ kiện tiện ích gia đình", sub: "Móc treo, kẹp dây, hộp nhỏ", price: 30000, img: "./3D04.jpg" }
+    ];
+
+    /* ==================== 1.6 IN HÓA ĐƠN ==================== */
+    function uploadInvImg(e, targetId) {
+      const f = e.target.files?.[0];
+      if (f) document.getElementById(targetId).src = URL.createObjectURL(f);
+    }
+
+    function renderInvoicePreview() {
+      const size = document.getElementById("invSize").value;
+      const ply = document.getElementById("invPly").value;
+      const color = document.getElementById("invColor").value;
+      const shopName = document.getElementById("invShopName").value || "TÊN CỬA HÀNG";
+      const shopSub = document.getElementById("invShopSub").value || "";
+      const nameEl = document.getElementById("prevInvShopName");
+      nameEl.textContent = shopName;
+      nameEl.style.color = color;
+      document.getElementById("prevInvShopSub").textContent = shopSub;
+      document.getElementById("prevInvSizeBadge").textContent = `${size} - ${ply} LIÊN`;
+      calcAll();
+    }
+
+    /* ==================== 2. VĂN PHÒNG PHẨM ==================== */
+    const VPP_ITEMS = [
+      { id: "vpp_1", name: "Giấy in A4 Double A 70gsm (Ram 500 tờ)", sub: "Giấy trắng mịn, chuyên in hợp đồng & chứng từ", price: 72000, img: "./VPP01.jpg" },
+      { id: "vpp_2", name: "Bút bi Thiên Long TL-027 (Hộp 20 cây)", sub: "Mực xanh/đen/đỏ, nét 0.5mm trơn đều", price: 68000, img: "./VPP02.jpg" },
+      { id: "vpp_3", name: "Bút lông dầu Thiên Long PM-09 (Hộp 10 cây)", sub: "Ghi thùng carton, bao bì không phai", price: 85000, img: "./VPP03.jpg" },
+      { id: "vpp_4", name: "Bìa còng bật 5F / 7F khổ F4", sub: "Lưu trữ hồ sơ kế toán, chứng từ xuất nhập", price: 34000, img: "./VPP04.jpg" },
+      { id: "vpp_5", name: "Bìa lá nhựa trong A4 (Xấp 10 cái)", sub: "Đựng hồ sơ giao dịch gọn gàng", price: 18000, img: "./VPP05.jpg" },
+      { id: "vpp_6", name: "Sổ da / Sổ kế toán xuất nhập kho 200 trang", sub: "Giấy dày chống lem mực", price: 28000, img: "./VPP06.jpg" },
+      { id: "vpp_7", name: "Bấm kim số 10 + Hộp 10 hộp kim bấm", sub: "Combo văn phòng thiết yếu", price: 32000, img: "./VPP07.jpg" },
+      { id: "vpp_8", name: "Giấy note phân trang & Kẹp bướm sắt", sub: "Đánh dấu hồ sơ, phân loại chứng từ", price: 24000, img: "./VPP08.jpg" }
+    ];
+
+    /* ==================== 3. VẬT TƯ NGÀNH ĐIỀU ==================== */
+    const CASHEW_ITEMS = [
+      { id: "c_1", name: "Túi PA/PE hút chân không hạt điều (1kg)", sub: "Dày 10–12 zem, chịu lực, chống xì khí", price: 98000, img: "./DIEU01.jpg" },
+      { id: "c_2", name: "Hộp nhựa tròn nắp nhôm xé 500g (Lốc 50 hộp)", sub: "Đựng điều rang muối biếu Tết, sang trọng", price: 240000, img: "./DIEU02.jpg" },
+      { id: "c_3", name: "Hộp nhựa vuông nắp kín 500g (Lốc 50 hộp)", sub: "Nhựa PET trong suốt, xếp thùng gọn", price: 195000, img: "./DIEU03.jpg" },
+      { id: "c_4", name: "Băng keo trong / đục 5F 100Y (Cây 6 cuộn)", sub: "Độ dính cao chuyên dán thùng carton xuất hàng", price: 78000, img: "./DIEU04.jpg" },
+      { id: "c_5", name: "Dây nilon kẽm buộc bao tải điều (Cuộn 1kg)", sub: "Dai chắc, không đứt khi vận chuyển", price: 38000, img: "./DIEU05.jpg" },
+      { id: "c_6", name: "Bộ đóng date dập tay + Mực bám bao bì", sub: "In NSX / HSD sắc nét trên túi PA & hộp nhựa", price: 165000, img: "./DIEU06.jpg" },
+      { id: "c_7", name: "Gói hút ẩm Silica Gel 2g–5g (Túi 1kg)", sub: "Giữ hạt điều giòn rụm, chống ẩm mốc", price: 65000, img: "./DIEU07.jpg" },
+      { id: "c_8", name: "Cuộn xốp khí chống sốc 50cm × 100m", sub: "Bọc lót hũ điều đi xa chống va đập", price: 145000, img: "./DIEU08.jpg" }
+    ];
+
+    /* ==================== 4. HOA TƯƠI & GIỎ QUÀ TRÁI CÂY ==================== */
+    const FLOWER_ITEMS = [
+      { id: "flw_1", purpose: "Sinh nhật / Lưu niệm", name: "Chọn hoa lẻ / Bó hoa tươi thiết kế", sub: "Hoa hồng, hướng dương, baby, cẩm tú cầu...", price: 350000, img: "./HOA01.jpg" },
+      { id: "flw_2", purpose: "Tân gia / Khai trương", name: "Combo Kệ hoa / Lẵng hoa chúc mừng", sub: "Thiết kế nổi bật kèm băng rôn chúc mừng", price: 850000, img: "./HOA02.jpg" },
+      { id: "flw_3", purpose: "Sinh nhật / Lưu niệm", name: "Giấy gói hoa Hàn Quốc & Ruy băng (Set)", sub: "Giấy chống thấm, nơ lụa phối tông", price: 45000, img: "./HOA03.jpg" },
+      { id: "flw_4", purpose: "Thôi nôi / Đầy tháng", name: "Giỏ cắm hoa mây tre / Giỏ gỗ vintage", sub: "Khung giỏ chắc chắn kèm xốp cắm", price: 65000, img: "./HOA04.jpg" },
+      { id: "flw_5", purpose: "Sinh nhật / Lưu niệm", name: "Phụ kiện trang trí hoa (Thiệp, đèn led, topper)", sub: "Điểm nhấn sang trọng cho bó/giỏ hoa", price: 30000, img: "./HOA05.jpg" }
+    ];
+
+    const FRUIT_ITEMS = [
+      { id: "frt_1", purpose: "Quà Tết / Biếu tặng", name: "Combo Giỏ quà trái cây & Hạt điều cao cấp", sub: "Trái cây nhập khẩu + Hộp điều rang muối + Nơ", price: 650000, img: "./QUA01.jpg" },
+      { id: "frt_2", purpose: "Tân gia / Khai trương", name: "Giỏ trái cây chúc mừng (Táo, Nho, Lê, Cam)", sub: "Đóng màng co, nơ ruy băng & thiệp chúc", price: 550000, img: "./QUA02.jpg" },
+      { id: "frt_3", purpose: "Thôi nôi / Đầy tháng", name: "Hộp quà trái cây nắp kính sang trọng", sub: "Gọn đẹp, lịch sự đi thăm đầy tháng/thôi nôi", price: 420000, img: "./QUA03.jpg" },
+      { id: "frt_4", purpose: "Quà Tết / Biếu tặng", name: "Vỏ giỏ quà mây / Hộp quà Tết trống", sub: "Dành cho khách tự chọn trái & bánh kẹo", price: 85000, img: "./QUA04.jpg" },
+      { id: "frt_5", purpose: "Quà Tết / Biếu tặng", name: "Dịch vụ đóng gói giỏ quà hoàn chỉnh (Màng co + Nơ)", sub: "Gia công gói đẹp chắc chắn tại tiệm", price: 50000, img: "./QUA05.jpg" }
+    ];
+
+    const qtyState = {};
+
+    function renderCatalogGrid(items, containerId) {
+      document.getElementById(containerId).innerHTML = items.map(it => {
+        const q = qtyState[it.id] || 0;
+        return `
+          <div class="prod-card">
+            <div>
+              <img class="prod-img" src="${it.img}" alt="${it.name}" onerror="this.style.background='#e4e4e7'" />
+              <div class="prod-name" style="margin-top:6px;">${it.name}</div>
+              <div class="prod-sub">${it.sub}</div>
+            </div>
+            <div>
+              <div class="prod-price" style="margin-bottom:6px;">${it.price.toLocaleString("vi-VN")}đ</div>
+              <input type="number" min="0" value="${q}" placeholder="Số lượng" oninput="setItemQty('${it.id}', this.value)" />
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setItemQty(id, val) {
+      qtyState[id] = Math.max(0, Number(val || 0));
+      calcAll();
+    }
+
+    function renderFlowerCatalog() {
+      const purpose = document.getElementById("giftPurpose").value;
+      const flwFiltered = purpose === "all" ? FLOWER_ITEMS : FLOWER_ITEMS.filter(x => x.purpose === purpose);
+      const frtFiltered = purpose === "all" ? FRUIT_ITEMS : FRUIT_ITEMS.filter(x => x.purpose === purpose);
+      renderCatalogGrid(flwFiltered, "flowerGrid");
+      renderCatalogGrid(frtFiltered, "fruitGrid");
+    }
+
+    /* ==================== TỔNG HỢP TÍNH GIÁ TOÀN BỘ APP ==================== */
+    const orderNum = "ORD-" + Math.floor(1000 + Math.random() * 9000);
+    document.getElementById("orderCode").textContent = "Mã đơn: #" + orderNum;
+
+    function getWedDiscountRate(qty) {
+      if (qty < 400) return 0;
+      const steps = Math.min(3, Math.floor((qty - 400) / 200) + 1);
+      return steps * 0.025;
+    }
+
+    function calcAll() {
+      let grand = 0;
+
+      // 1. Thiệp cưới
+      const wedQtyRaw = Number(document.getElementById("wedQty").value || 0);
+      const wedQty = wedQtyRaw > 0 ? Math.max(200, wedQtyRaw) : 0;
+      const wedGroup = Math.max(0, Number(document.getElementById("wedGroupQty").value || 0));
+      const wedDisc = getWedDiscountRate(wedQty);
+      const wedTotal = Math.round(wedQty * selectedWed.price * (1 - wedDisc)) + wedGroup * 800;
+      if (wedQtyRaw > 0 || wedGroup > 0) grand += wedTotal;
+      document.getElementById("wedSummary").innerHTML = `
+        <strong>Mẫu chọn:</strong> Bộ ${selectedWed.no} (${selectedWed.code}) • <strong>Giảm:</strong> ${(wedDisc * 100).toFixed(1)}% • <strong>Nhóm họ:</strong> ${(wedGroup * 800).toLocaleString("vi-VN")}đ<br/>
+        <strong>Tạm tính thiệp cưới:</strong> <span style="color:var(--primary);font-weight:800;">${wedTotal.toLocaleString("vi-VN")}đ</span>
+      `;
+
+      // 2. Tem nhãn: 9K/tờ khổ 320x430, cán màng +1K/tờ khi số lượng >= 100 tờ
+      const lblQty = Math.max(0, Number(document.getElementById("lblQty").value || 0));
+      const wantsLam = document.getElementById("lblLam").value === "yes";
+      const lamApplied = wantsLam && lblQty >= 100;
+      const lblUnitRate = 9000 + (lamApplied ? 1000 : 0);
+      const lblTotal = lblQty * lblUnitRate;
+      const lblMode = document.getElementById("lblSourceMode").value;
+      grand += lblTotal;
+
+      const lamNote = !wantsLam
+        ? "Không cán màng"
+        : (lblQty >= 100
+            ? "Đã cộng cán màng +1.000đ/tờ (đạt ≥ 100 tờ)"
+            : `<span style="color:var(--warn);font-weight:600;">Chưa tính cán màng (cần ≥ 100 tờ, hiện có ${lblQty} tờ)</span>`);
+
+      document.getElementById("lblSummary").innerHTML = `
+        <strong>Mẫu tem:</strong> ${lblMode === "gallery" ? selectedLabel.name : "File mẫu khách gửi"} • <strong>Khổ tờ:</strong> 320×430mm<br/>
+        <strong>Số lượng:</strong> ${lblQty.toLocaleString("vi-VN")} tờ × ${lblUnitRate.toLocaleString("vi-VN")}đ/tờ • ${lamNote}<br/>
+        <strong>Tạm tính in tem nhãn:</strong> <span style="color:var(--primary);font-weight:800;">${lblTotal.toLocaleString("vi-VN")}đ</span>
+      `;
+
+      // 3. Hình + khung
+      let frameTotal = 0;
+      photoItems.forEach(it => {
+        const unit = PHOTO_PRICES[it.size] + (it.includeFrame ? FRAME_PRICES[it.size] : 0);
+        frameTotal += unit * it.qty;
+      });
+      grand += frameTotal;
+      document.getElementById("frameSummary").innerHTML = photoItems.length
+        ? `<strong>Tổng ${photoItems.length} mẫu ảnh:</strong> <span style="color:var(--primary);font-weight:800;">${frameTotal.toLocaleString("vi-VN")}đ</span>`
+        : "Chưa tải ảnh nào lên.";
+
+      // 4. Tài liệu
+      const docMode = document.getElementById("docColorMode").value;
+      const docPages = Math.max(0, Number(document.getElementById("docPages").value || 0));
+      const docCopies = Math.max(1, Number(document.getElementById("docCopies").value || 1));
+      const hardCover = document.getElementById("docHardCover").value === "yes";
+      const clearCover = document.getElementById("docClearCover").value === "yes";
+      const bindType = document.getElementById("docBindType").value;
+      const isStudent = document.getElementById("docStudentCard").checked;
+
+      const bodyPages = hardCover ? Math.max(0, docPages - 1) : docPages;
+      const pageRate = docMode === "bw" ? 600 : 1200;
+      let perCopy = bodyPages * pageRate;
+      if (hardCover) perCopy += 5000;
+      if (clearCover) perCopy += 10000;
+      if (bindType === "standard") perCopy += 10000;
+      if (bindType === "spiral") perCopy += 80000;
+      if (bindType === "thermal" && docCopies > 100) perCopy += 12000;
+
+      let docTotal = docPages > 0 ? perCopy * docCopies : 0;
+      if (isStudent) docTotal = Math.round(docTotal * 0.8);
+      grand += docTotal;
+
+      let bindWarn = (bindType === "thermal" && docCopies <= 100 && docPages > 0)
+        ? `<div style="color:var(--warn);font-weight:600;">Lưu ý: Gáy nhiệt chỉ áp dụng khi số lượng trên 100 quyển.</div>`
+        : "";
+      document.getElementById("docSummary").innerHTML = `
+        ${bindWarn}
+        <strong>Số trang tính tiền ruột:</strong> ${bodyPages} trang × ${pageRate.toLocaleString("vi-VN")}đ • <strong>Số cuốn:</strong> ${docCopies} ${isStudent ? "(Đã giảm 20% thẻ HS/SV)" : ""}<br/>
+        <strong>Tạm tính in tài liệu:</strong> <span style="color:var(--primary);font-weight:800;">${docTotal.toLocaleString("vi-VN")}đ</span>
+      `;
+
+      // 5. In 3D (Sẵn + Cá nhân hóa)
+      P3D_READY_ITEMS.forEach(it => grand += (qtyState[it.id] || 0) * it.price);
+      const p3dCustomQty = Math.max(0, Number(document.getElementById("p3dCustomQty").value || 0));
+      grand += p3dCustomQty * 45000;
+
+      // 6. In hóa đơn
+      const invSize = document.getElementById("invSize").value;
+      const invPly = document.getElementById("invPly").value;
+      const invQty = Math.max(0, Number(document.getElementById("invQty").value || 0));
+      let invUnit = invPly === "1" ? 50000 : 60000;
+      if (invSize === "A4") invUnit *= 2;
+      if (invQty > 10) invUnit = Math.max(0, invUnit - 10000);
+      const invTotal = invQty * invUnit;
+      grand += invTotal;
+      document.getElementById("invSummary").innerHTML = `
+        <strong>Đơn giá áp dụng:</strong> ${invUnit.toLocaleString("vi-VN")}đ / quyển (${invSize}, ${invPly} liên${invQty > 10 ? ", đã giảm 10K/quyển" : ""})<br/>
+        <strong>Tạm tính hóa đơn:</strong> <span style="color:var(--primary);font-weight:800;">${invTotal.toLocaleString("vi-VN")}đ</span>
+      `;
+
+      // 7, 8, 9. VPP + Vật tư điều + Hoa & Quà
+      [...VPP_ITEMS, ...CASHEW_ITEMS, ...FLOWER_ITEMS, ...FRUIT_ITEMS].forEach(it => {
+        grand += (qtyState[it.id] || 0) * it.price;
+      });
+
+      document.getElementById("grandTotal").textContent = grand.toLocaleString("vi-VN") + "đ";
+    }
+
+    function sendZalo() {
+      const cusName = document.getElementById("cusName").value || "Khách đặt tại tiệm";
+      const cusPhone = document.getElementById("cusPhone").value || "Chưa nhập";
+      const totalText = document.getElementById("grandTotal").textContent;
+      const lblQty = Math.max(0, Number(document.getElementById("lblQty").value || 0));
+      const wantsLam = document.getElementById("lblLam").value === "yes";
+      const lamApplied = wantsLam && lblQty >= 100;
+      const lblLine = lblQty > 0
+        ? `Tem nhãn: ${selectedLabel.id} (${lblQty} tờ 320x430${lamApplied ? ", có cán màng" : ""})`
+        : null;
+
+      const msg = [
+        `ĐƠN ĐẶT HÀNG #${orderNum}`,
+        `Khách: ${cusName} (${cusPhone})`,
+        lblLine,
+        `Tổng tạm tính: ${totalText}`,
+        `(Khách chụp màn hình chi tiết đơn gửi kèm Zalo)`
+      ].filter(Boolean).join("\n");
+      window.open("https://zalo.me/0364020184?text=" + encodeURIComponent(msg), "_blank");
+    }
+
+    // Khởi tạo toàn bộ giao diện
+    renderWedTemplates();
+    renderLabelTemplates();
+    renderCatalogGrid(P3D_READY_ITEMS, "p3dCatalog");
+    renderCatalogGrid(VPP_ITEMS, "vppGrid");
+    renderCatalogGrid(CASHEW_ITEMS, "cashewGrid");
+    renderFlowerCatalog();
+    renderInvoicePreview();
+  </script>
+</body>
+</html>
